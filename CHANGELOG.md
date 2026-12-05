@@ -8,13 +8,19 @@ Pythonic. All done under the Python pythonic_fp namespace.
 
 ## Release versioning
 
-Unlike the PyPI projects that make up Pythonic FP, which continues to
-use strict semantic versioning, the release string for `pythonic-fp`
-itself changes when
+Unlike the PyPI projects that make up Pythonic FP, which use strict
+semantic versioning, the release string for the overall `pythonic-fp`
+effort changes when
 
 - **MAJOR:** a new rolling release series starts (formally paradigm shifts)
 - **MINOR:** api additions, homepage changes, additional integration tests
-- **PATCH:** typos, git/pypi thrashing, pure eye-candy/wordsmithing
+- **PATCH:** typos, git/pypi thrashing, major eye-candy or wordsmithing
+
+The pythonic-fp version `6.0.0` coordinated release will mark the first
+rolling release in a series of rolling releases. Each series will have
+the same major number, say `x`. Each Pythonic FP project will have a its
+own lower cap of`>=x.y.z` and an upper cap of `<(x+1)`. Major releases will
+be opportunities for API changes.
 
 ## Important Milestones
 
@@ -43,8 +49,8 @@ Each pythonic-fp project will use 3 digit semantic versioning where
 
 The pythonic-fp version `6.0.0` coordinated release will mark the first
 rolling release in a series of rolling releases. The projects will
-use `>=6.x` lower caps and will be capped at `<7`. Major releases will
-be opportunities for API changes. External dependencies will be uncapped. 
+use `>=6.x.y` lower caps and will be capped at `<7`. Major releases will
+be opportunities for API changes.
 
 **Warning:** Releases before `5.1.0` are unsupported and are not
 guaranteed to resolve consistently.
