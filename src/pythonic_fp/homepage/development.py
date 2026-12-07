@@ -2,7 +2,7 @@
 Development Practices
 =====================
 
-Only the latest major release series is supported."
+Only the latest major release series is supported.
 
 Documentation for each Pythonic FP project will be generated on GH-Pages
 for the current and previous top level PyPI releases.
@@ -10,10 +10,19 @@ for the current and previous top level PyPI releases.
 Project Dependencies
 --------------------
 
-The dependency graph on the :doc:`landing page <index>` shows which
-Pythonic FP projects each project installs. It is drawn by hand from
-the ``dependencies`` in each project's ``pyproject.toml``, so update
-it whenever those change.
+The dependency graph on the :doc:`landing page <index>` shows what
+each Pythonic FP project depends on at runtime: other Pythonic FP
+projects, third party packages and Python standard library modules.
+Typing used only by type checkers is left out. Typing with a runtime
+effect, such as ``isinstance`` checks and abstract base classes, is
+included.
+
+Each project's ``pyproject.toml`` declares exactly the packages its
+code imports, no more and no fewer, so no project relies on a
+dependency arriving transitively.
+
+The graph is drawn by hand from those dependencies and from each
+project's imports, so update it whenever either changes.
 
 Semantic Versioning and Rolling Releases
 ----------------------------------------
@@ -22,7 +31,7 @@ For the individual projects strict 3 digit semantic versioning has been
 adopted, see `semantic versioning <https://semver.org>`_. Even though
 the author does not like putting `caps on dependencies
 <https://iscinumpy.dev/post/bound-version-constraints>`_ for library
-modules, caps have been font to be necessary to prevent Pythonic FP API
+modules, caps have been found to be necessary to prevent Pythonic FP API
 changes from leaking back to prior releases.
 
 To accomplish this, a series of rolling releases ``>=X.0.0,<X+1`` for

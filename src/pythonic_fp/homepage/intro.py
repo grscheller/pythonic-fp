@@ -15,12 +15,16 @@ Projects
 --------
 
 .. graphviz::
+    :caption: Arrows point from each Pythonic FP project to its
+              dependencies. Heavy arrows link Pythonic FP projects.
+              Click any node for more information.
 
     digraph PythonicFP {
         bgcolor="#957fb8";
+        rankdir=LR; nodesep=0.25; ranksep=0.9;
         node [style=filled, fillcolor="#181616", fontcolor="#dcd7ba",
               color="#181616", target="_top"];
-        edge [color="#181616"];
+        edge [color="#4b4266", penwidth=1];
 
         booleans      [URL="https://grscheller.github.io/pythonic-fp-booleans/",      tooltip="pythonic-fp-booleans"];
         circulararray [URL="https://grscheller.github.io/pythonic-fp-circulararray/", tooltip="pythonic-fp-circulararray"];
@@ -32,63 +36,49 @@ Projects
         queues        [URL="https://grscheller.github.io/pythonic-fp-queues/",        tooltip="pythonic-fp-queues"];
         splitends     [URL="https://grscheller.github.io/pythonic-fp-splitends/",     tooltip="pythonic-fp-splitends"];
 
+        subgraph cluster_stdlib {
+            label="Python standard library"; URL="https://docs.python.org/3/library/"; target="_top";
+            style=dotted; penwidth=2.5; color="#181616"; fontcolor="#181616"; labelloc=b;
+            node [shape=box, style="filled,dotted", penwidth=2, fillcolor="#957fb8", fontcolor="#181616"];
+            std_cabc      [label="collections.abc", URL="https://docs.python.org/3/library/collections.abc.html", tooltip="collections.abc"];
+            std_abc       [label="abc",       URL="https://docs.python.org/3/library/abc.html",       tooltip="abc"];
+            std_enum      [label="enum",      URL="https://docs.python.org/3/library/enum.html",      tooltip="enum"];
+            std_re        [label="re",        URL="https://docs.python.org/3/library/re.html",        tooltip="re"];
+            std_threading [label="threading", URL="https://docs.python.org/3/library/threading.html", tooltip="threading"];
+            std_warnings  [label="warnings",  URL="https://docs.python.org/3/library/warnings.html",  tooltip="warnings"];
+        }
+
         numpy_pkg [label="NumPy (third party)", shape=box,
-                   style="filled,dashed", fillcolor="#957fb8",
+                   style="filled,dashed", penwidth=2, fillcolor="#957fb8",
                    fontcolor="#181616", URL="https://numpy.org/",
                    tooltip="numpy"];
 
-        containers    -> fptools;
-        containers    -> iterables;
-        containers    -> circulararray;
-        splitends     -> fptools;
-        splitends     -> iterables;
-        splitends     -> queues;
-        queues        -> fptools;
-        queues        -> circulararray;
-        fptools       -> circulararray;
-        fptools       -> gadgets;
-        fptools       -> booleans;
-        circulararray -> gadgets;
-        booleans      -> gadgets;
-        iterables     -> gadgets;
-        iterables     -> fptools;
+        containers    -> iterables     [color="#000000", penwidth=3];
+        splitends     -> iterables     [color="#000000", penwidth=3];
+        splitends     -> queues        [color="#000000", penwidth=3];
+        splitends     -> gadgets       [color="#000000", penwidth=3];
+        queues        -> fptools       [color="#000000", penwidth=3];
+        queues        -> circulararray [color="#000000", penwidth=3];
+        fptools       -> circulararray [color="#000000", penwidth=3];
+        fptools       -> gadgets       [color="#000000", penwidth=3];
+        fptools       -> booleans      [color="#000000", penwidth=3];
+        circulararray -> gadgets       [color="#000000", penwidth=3];
+        booleans      -> gadgets       [color="#000000", penwidth=3];
+        iterables     -> gadgets       [color="#000000", penwidth=3];
+        iterables     -> fptools       [color="#000000", penwidth=3];
+
         fp_numpy      -> numpy_pkg;
+        fp_numpy      -> std_abc;
+        fp_numpy      -> std_enum;
+        fp_numpy      -> std_re;
+        fp_numpy      -> std_warnings;
+        iterables     -> std_enum;
+        booleans      -> std_threading;
+        gadgets       -> std_threading;
+        circulararray -> std_cabc;
+        containers    -> std_cabc;
+        gadgets       -> std_cabc;
     }
-
-Each oval is a Pythonic FP project, published on PyPI as
-``pythonic-fp-<name>``. Each arrow points from a project to a project
-it installs. Click a project to open its documentation.
-
-.. list-table::
-    :header-rows: 1
-    :widths: 30 70
-
-    * - Project
-      - Description
-    * - `pythonic-fp-booleans <https://grscheller.github.io/pythonic-fp-booleans/>`_
-      - Boolean-like singleton classes that compose with Python's bitwise
-        operators as true Booleans, not as integers.
-    * - `pythonic-fp-circulararray <https://grscheller.github.io/pythonic-fp-circulararray/>`_
-      - Circular arrays with O(1) pushes and pops at either end, in
-        auto-resizing and fixed-capacity versions.
-    * - `pythonic-fp-containers <https://grscheller.github.io/pythonic-fp-containers/>`_
-      - Containers with FP-inspired interfaces: a functional tuple and an
-        immutable list.
-    * - `pythonic-fp-fptools <https://grscheller.github.io/pythonic-fp-fptools/>`_
-      - Functional programming tools: the ``MayBe``, ``Either`` and
-        ``State`` monads, and lazy function evaluation.
-    * - `pythonic-fp-gadgets <https://grscheller.github.io/pythonic-fp-gadgets/>`_
-      - Small utility classes and functions, such as boxes, wrappers and
-        sentinels, depending only on the standard library.
-    * - `pythonic-fp-iterables <https://grscheller.github.io/pythonic-fp-iterables/>`_
-      - Functions for concatenating, merging, dropping, taking, reducing
-        and accumulating iterables.
-    * - `pythonic-fp-numpy <https://grscheller.github.io/pythonic-fp-numpy/>`_
-      - Hashable wrappers for read-only NumPy arrays.
-    * - `pythonic-fp-queues <https://grscheller.github.io/pythonic-fp-queues/>`_
-      - FIFO, LIFO and double-ended queues.
-    * - `pythonic-fp-splitends <https://grscheller.github.io/pythonic-fp-splitends/>`_
-      - Mutable LIFO stacks that can safely share data with each other.
 
 Installation
 ------------
