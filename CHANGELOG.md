@@ -24,6 +24,18 @@ be opportunities for API changes.
 
 ## Important Milestones
 
+### PyPI Release 6.2.1 - 2026-12-20
+
+Removed `releases.rst` from the docs for all pythonic-fp projects.
+Redundant with the PyPI release history and an ongoing maintenance
+burden. No API changes for any of the projects.
+
+### PyPI Release 6.2.0 - 2026-12-20
+
+Homepage back ports from boring-math projects
+
+New dependency graph, sidebar, project links, and split CI jobs.
+
 ### PyPI release 6.1.0 - 2026-11-15
 
 Deprecating pythonic_fp.numpy.HWrapNDArrayObject because object arrays

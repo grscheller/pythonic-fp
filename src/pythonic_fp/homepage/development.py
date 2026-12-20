@@ -158,4 +158,25 @@ To view either the Pythonic FP homepage.
   - from docs/ directory: ``$ python -m http.server 8080 -d build``
   - go to in browser: ``http://localhost:8080/``
 
+Publishing on PyPI
+------------------
+
+Let's say we want to publish pythonic-fp-fptools on PyPI.
+
+- Make sure you are on the main branch, all PyPI releases are
+  pushed from there.
+- Update pyproject.toml to the next release, say version `6.2.1`.
+- Update docs/Makefile to the current `6.2.1` release and the
+  previous `6.2.0` release.
+- Update CHANGELOG.md
+- Then from a shell (Fish used below)
+
+.. code-block:: console
+
+   $ uv lock --upgrade
+   $ uv run --group test pytest
+   $ rm -rf dist; and uv build; and uv publish dist/pythonic_fp_fptools-6.2.1*
+   $ git commit  # usually commit message based on CHANGELOG.md
+   $ git tag -s v6.2.1 -m 'pythonic-fp-fptools 6.2.1'; and git push --atomic --follow-tags origin main
+
 """
