@@ -104,11 +104,12 @@ Or, in a uv-managed project:
 Versioning
 ----------
 
-All Pythonic FP projects share a major version number, currently 6,
-and projects within the same major version work together. Constrain
-each dependency to the current major version, for example
-``pythonic-fp-fptools>=6.2,<7``. See :doc:`development` for the full
-versioning policy.
+The core Pythonic FP projects share a major version number, currently 6,
+and work together within that major version. The containers, numpy and
+splitends projects, which no other project depends on, have their own
+major version numbers. Constrain each dependency to its current major
+version, for example ``pythonic-fp-fptools>=6.2,<7``. See
+:doc:`development` for the full versioning policy.
 
 Goals
 -----

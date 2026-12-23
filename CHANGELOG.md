@@ -12,17 +12,40 @@ Unlike the PyPI projects that make up Pythonic FP, which use strict
 semantic versioning, the release string for the overall `pythonic-fp`
 effort changes when
 
-- **MAJOR:** a new rolling release series starts (formally paradigm shifts)
-- **MINOR:** api additions, homepage changes, additional integration tests
+- **MAJOR:** a new rolling release series starts (formerly paradigm shifts)
+- **MINOR:** homepage or policy changes, additional integration tests
 - **PATCH:** typos, git/pypi thrashing, major eye-candy or wordsmithing
 
-The pythonic-fp version `6.0.0` coordinated release will mark the first
-rolling release in a series of rolling releases. Each series will have
-the same major number, say `x`. Each Pythonic FP project will have a its
-own lower cap of`>=x.y.z` and an upper cap of `<(x+1)`. Major releases will
-be opportunities for API changes.
+Core projects, those which other projects depend on, share the same
+major number within a rolling release series. Leaf projects, those which
+no other project depends on, may increase their major numbers at any
+time. Dependencies on Pythonic FP projects are always capped at the next
+major number of the dependency.
+
+See the homepage's
+[Development Practices](https://grscheller.github.io/pythonic-fp/development.html)
+for the full policy.
 
 ## Important Milestones
+
+### PyPI Release 6.3.0 - 2026-12-23
+
+**Versioning policy change**
+
+Leaf projects, those which no other Pythonic FP project depends on at
+runtime, may now increase their major numbers independently of the
+rolling release series. Currently these are
+
+- pythonic-fp-containers
+- pythonic-fp-numpy
+- pythonic-fp-splitends
+
+The remaining projects, now called core projects, still share the same
+major number. All dependencies on Pythonic FP projects remain capped.
+
+This replaces the policy from the `6.0.0` release that only projects
+with the same major number are supported. Now the latest major release of
+each project is supported.
 
 ### PyPI Release 6.2.1 - 2026-12-20
 

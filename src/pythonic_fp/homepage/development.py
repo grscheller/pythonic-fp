@@ -2,7 +2,7 @@
 Development Practices
 =====================
 
-Only the latest major release series is supported.
+Only the latest major release of each project is supported.
 
 Documentation for each Pythonic FP project will be generated on GH-Pages
 for the current and previous top level PyPI releases.
@@ -27,30 +27,63 @@ project's imports, so update it whenever either changes.
 Semantic Versioning and Rolling Releases
 ----------------------------------------
 
-For the individual projects strict 3 digit semantic versioning has been
-adopted, see `semantic versioning <https://semver.org>`_. Even though
-the author does not like putting `caps on dependencies
-<https://iscinumpy.dev/post/bound-version-constraints>`_ for library
-modules, caps have been found to be necessary to prevent Pythonic FP API
-changes from leaking back to prior releases.
+Each Pythonic FP project uses strict 3 digit semantic versioning, see
+`semantic versioning <https://semver.org>`_.
 
-To accomplish this, a series of rolling releases ``>=X.0.0,<X+1`` for
-each Pythonic FP project will be used. The overall effort, pythonic-fp,
-will also use the same three digit semantic versioning.
-
-- **MAJOR** for incompatible API changes across the projects
+- **MAJOR** for incompatible API changes
 - **MINOR** for backward compatible added functionality
-- **PATCH** incremented for backward compatible bug fixes
+- **PATCH** for backward compatible bug fixes
 
-All project libraries and the overall effort will share the same
-``MAJOR`` release number to indicate a rolling release series.
-Changes in ``MAJOR`` will provide opportunities for breaking API changes
-based on lessons learned from library use. The current rolling release
-started at ``6.0.0``.
+Core and leaf projects
+~~~~~~~~~~~~~~~~~~~~~~
 
-This allows for more package management flexibility for software
-developers using these libraries, and provides easier access
-to the latest features.
+A **leaf** project is one that no other Pythonic FP project depends on
+at runtime. In the dependency graph on the :doc:`landing page <index>`,
+no arrows point to it. All other projects are **core** projects.
+
+The current leaf projects are
+
+- pythonic-fp-containers
+- pythonic-fp-numpy
+- pythonic-fp-splitends
+
+Core projects share the same ``MAJOR`` number, which identifies a
+rolling release series. Within a series they are released independently
+and are expected to work together. Breaking API changes to core projects
+wait for the next series. The current series started at ``6.0.0``.
+
+A leaf project may increase its ``MAJOR`` number at any time, since
+doing so cannot break another project. Its ``MAJOR`` number need not
+match that of the core projects. The dependencies declared in its
+``pyproject.toml`` determine which core series it works with.
+
+If a project starts depending on a leaf project, the leaf becomes a core
+project. It keeps its version number until the next rolling release
+series starts. The ``MAJOR`` number for the new series must be larger
+than that of every core project.
+
+Dependency caps
+~~~~~~~~~~~~~~~
+
+Every dependency on another Pythonic FP project is capped at the next
+``MAJOR`` number of that dependency, for example ``>=6.2,<7``. This
+applies to core and leaf projects alike.
+
+The author does not like putting `caps on dependencies
+<https://iscinumpy.dev/post/bound-version-constraints>`_ for library
+modules, but has found them necessary. A cap added after a dependency
+breaks its API does not protect releases already on PyPI. Package
+managers can still select an older, uncapped release and pair it with
+the incompatible dependency.
+
+The pythonic-fp project
+~~~~~~~~~~~~~~~~~~~~~~~
+
+The version number of pythonic-fp itself has a different meaning.
+
+- **MAJOR** a new rolling release series starts
+- **MINOR** homepage or policy changes, additional integration tests
+- **PATCH** typos and minor wording changes
 
 Changelog
 ---------
@@ -169,6 +202,8 @@ Let's say we want to publish pythonic-fp-fptools on PyPI.
 - Update docs/Makefile to the current `6.2.1` release and the
   previous `6.2.0` release.
 - Update CHANGELOG.md
+- For a new ``MAJOR`` release of a leaf project, also update its bounds
+  in the test dependency group of the pythonic-fp ``pyproject.toml``.
 - Then from a shell (Fish used below)
 
 .. code-block:: console

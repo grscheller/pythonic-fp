@@ -4,7 +4,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "pythonic-fp"
-version = "6.2.1"
+version = "6.3.0"
 description = "Pythonic FP homepage and integration testing - for packagers/forkers."
 readme = "README.md"
 requires-python = ">=3.14"  # floor: PEP 649/749 deferred annotations — class-level self-reference NameErrors on <3.14
@@ -47,7 +47,7 @@ test = [
   "pythonic-fp-iterables>=6.0.0,<7",
   "pythonic-fp-numpy>=6.1.0,<7",
   "pythonic-fp-queues>=6.0.0,<7",
-  "pythonic-fp-splitends>=6.0.0,<7",
+  "pythonic-fp-splitends>=6.0.0,<8",
 ]
 
 [tool.flit.module]
