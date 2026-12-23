@@ -20,11 +20,11 @@ Projects
               Click any node for more information.
 
     digraph PythonicFP {
-        bgcolor="#957fb8";
+        bgcolor="#5a4d73";
         rankdir=LR; nodesep=0.25; ranksep=0.9;
-        node [style=filled, fillcolor="#181616", fontcolor="#dcd7ba",
+        node [style=filled, fillcolor="#181616", fontcolor="#c8c093",
               color="#181616", target="_top"];
-        edge [color="#4b4266", penwidth=1];
+        edge [color="#c8c093", penwidth=1.5];
 
         booleans      [URL="https://grscheller.github.io/pythonic-fp-booleans/",      tooltip="pythonic-fp-booleans"];
         circulararray [URL="https://grscheller.github.io/pythonic-fp-circulararray/", tooltip="pythonic-fp-circulararray"];
@@ -38,8 +38,8 @@ Projects
 
         subgraph cluster_stdlib {
             label="Python standard library"; URL="https://docs.python.org/3/library/"; target="_top";
-            style=dotted; penwidth=2.5; color="#181616"; fontcolor="#181616"; labelloc=b;
-            node [shape=box, style="filled,dotted", penwidth=2, fillcolor="#957fb8", fontcolor="#181616"];
+            style=dotted; penwidth=2.5; color="#dcd7ba"; fontcolor="#dcd7ba"; labelloc=b;
+            node [shape=box, style="filled,dotted", color="#dcd7ba", penwidth=2, fillcolor="#5a4d73", fontcolor="#dcd7ba"];
             std_cabc      [label="collections.abc", URL="https://docs.python.org/3/library/collections.abc.html", tooltip="collections.abc"];
             std_abc       [label="abc",       URL="https://docs.python.org/3/library/abc.html",       tooltip="abc"];
             std_enum      [label="enum",      URL="https://docs.python.org/3/library/enum.html",      tooltip="enum"];
@@ -49,23 +49,24 @@ Projects
         }
 
         numpy_pkg [label="NumPy (third party)", shape=box,
-                   style="filled,dashed", penwidth=2, fillcolor="#957fb8",
-                   fontcolor="#181616", URL="https://numpy.org/",
+                   style="filled,dashed", color="#dcd7ba",
+                   penwidth=2, fillcolor="#5a4d73",
+                   fontcolor="#dcd7ba", URL="https://numpy.org/",
                    tooltip="numpy"];
 
-        containers    -> iterables     [color="#000000", penwidth=3];
-        splitends     -> iterables     [color="#000000", penwidth=3];
-        splitends     -> queues        [color="#000000", penwidth=3];
-        splitends     -> gadgets       [color="#000000", penwidth=3];
-        queues        -> fptools       [color="#000000", penwidth=3];
-        queues        -> circulararray [color="#000000", penwidth=3];
-        fptools       -> circulararray [color="#000000", penwidth=3];
-        fptools       -> gadgets       [color="#000000", penwidth=3];
-        fptools       -> booleans      [color="#000000", penwidth=3];
-        circulararray -> gadgets       [color="#000000", penwidth=3];
-        booleans      -> gadgets       [color="#000000", penwidth=3];
-        iterables     -> gadgets       [color="#000000", penwidth=3];
-        iterables     -> fptools       [color="#000000", penwidth=3];
+        containers    -> iterables     [color="#dcd7ba", penwidth=3];
+        splitends     -> iterables     [color="#dcd7ba", penwidth=3];
+        splitends     -> queues        [color="#dcd7ba", penwidth=3];
+        splitends     -> gadgets       [color="#dcd7ba", penwidth=3];
+        queues        -> fptools       [color="#dcd7ba", penwidth=3];
+        queues        -> circulararray [color="#dcd7ba", penwidth=3];
+        fptools       -> circulararray [color="#dcd7ba", penwidth=3];
+        fptools       -> gadgets       [color="#dcd7ba", penwidth=3];
+        fptools       -> booleans      [color="#dcd7ba", penwidth=3];
+        circulararray -> gadgets       [color="#dcd7ba", penwidth=3];
+        booleans      -> gadgets       [color="#dcd7ba", penwidth=3];
+        iterables     -> gadgets       [color="#dcd7ba", penwidth=3];
+        iterables     -> fptools       [color="#dcd7ba", penwidth=3];
 
         fp_numpy      -> numpy_pkg;
         fp_numpy      -> std_abc;
